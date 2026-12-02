@@ -1,0 +1,3 @@
+The client. A hypothetical mid-sized retailer with ten apparel stores and a small central HR team supporting mostly casual and part-time frontline staff.
+The pressure. Retail staff leave often, with published Australian estimates ranging from 41% to 70% a year. That means constant hiring and onboarding, plus a steady flow of incidents, staff enquiries and job ads, every week, in every store.
+The problem. HR handles all of this by hand: each document starts from a blank page, quality depends on who writes it, and serious issues such as a harassment complaint can sit in the same inbox as routine leave questions. The cost is HR time, inconsistency across stores, and legal and staff-wellbeing risk.

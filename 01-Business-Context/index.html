@@ -1,44 +1,38 @@
-const section = document.createElement("section");
+const content = document.createElement("div");
 
-      section.className = "document";
+          content.innerHTML = DOMPurify.sanitize(
 
-      const heading = document.createElement("h2");
+            marked.parse(markdown)
 
-      heading.textContent = file.name.replace(/\.md$/i, "");
+          );
 
-      const content = document.createElement("div");
+          section.appendChild(heading);
 
-      const html = marked.parse(markdown);
+          section.appendChild(content);
 
-      content.innerHTML = DOMPurify.sanitize(html);
+          container.appendChild(section);
 
-      section.appendChild(heading);
+        }
 
-      section.appendChild(content);
+        if (!container.children.length) {
 
-      documents.appendChild(section);
+          container.textContent = "Unable to load Markdown documents.";
+
+        }
+
+      } catch (error) {
+
+        container.textContent =
+
+          "Error loading documents: " + error.message;
+
+      }
 
     }
 
-    status.textContent =
+    loadDocuments();
 
-      `${markdownFiles.length} document(s) loaded successfully.`;
-
-  } catch (error) {
-
-    showError(
-
-      "Unable to load documents: " + error.message
-
-    );
-
-  }
-
-}
-
-loadWebsite();
-
-</script>
+  </script>
 
 </body>
 

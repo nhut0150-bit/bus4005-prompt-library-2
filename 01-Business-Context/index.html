@@ -1,4 +1,36 @@
-const content = document.createElement("div");
+file.name.toLowerCase().endsWith(".md")
+
+        );
+
+        if (markdownFiles.length === 0) {
+
+          status.textContent = "No Markdown documents found.";
+
+          return;
+
+        }
+
+        for (const file of markdownFiles) {
+
+          const fileResponse = await fetch(file.download_url);
+
+          if (!fileResponse.ok) {
+
+            continue;
+
+          }
+
+          const markdown = await fileResponse.text();
+
+          const section = document.createElement("section");
+
+          section.className = "document";
+
+          const heading = document.createElement("h2");
+
+          heading.textContent = file.name.replace(/\.md$/i, "");
+
+          const content = document.createElement("div");
 
           content.innerHTML = DOMPurify.sanitize(
 
@@ -14,17 +46,15 @@ const content = document.createElement("div");
 
         }
 
-        if (!container.children.length) {
+        status.textContent = "";
 
-          container.textContent = "Unable to load Markdown documents.";
-
-        }
+        
 
       } catch (error) {
 
-        container.textContent =
+        status.textContent =
 
-          "Error loading documents: " + error.message;
+          "Unable to load documents: " + error.message;
 
       }
 

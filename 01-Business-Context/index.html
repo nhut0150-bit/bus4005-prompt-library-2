@@ -1,72 +1,45 @@
-const container = document.getElementById("documents");
+const section = document.createElement("section");
 
-  try {
-    const api =
-      `https://api.github.com/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`;
-
-    const response = await fetch(api);
-
-    if(!response.ok){
-      throw new Error("Unable to access repository. Please try again later.");
-    }
-
-    const data = await response.json();
-    const prefix = folder + "/";
-
-    const files = data.tree.filter(item =>
-      item.type === "blob" &&
-      item.path.startsWith(prefix) &&
-      item.path.toLowerCase().endsWith(".md")
-    );
-
-    if(files.length === 0){
-      status.textContent =
-        "No Markdown files were found in this folder.";
-      return;
-    }
-
-    files.sort((a,b) => a.path.localeCompare(b.path));
-
-    for(const file of files){
-      const rawUrl =
-        "https://raw.githubusercontent.com/" +
-        owner + "/" + repo + "/" + branch + "/" +
-        file.path.split("/").map(encodeURIComponent).join("/");
-
-      const fileResponse = await fetch(rawUrl);
-
-      if(!fileResponse.ok) continue;
-
-      const markdown = await fileResponse.text();
-
-      const section = document.createElement("section");
-      section.className = "file";
+      section.className = "document";
 
       const heading = document.createElement("h2");
-      heading.textContent = file.path
-        .substring(prefix.length);
+
+      heading.textContent = file.name.replace(/\.md$/i, "");
 
       const content = document.createElement("div");
-      content.innerHTML = DOMPurify.sanitize(
-        marked.parse(markdown)
-      );
+
+      const html = marked.parse(markdown);
+
+      content.innerHTML = DOMPurify.sanitize(html);
 
       section.appendChild(heading);
+
       section.appendChild(content);
-      container.appendChild(section);
+
+      documents.appendChild(section);
+
     }
 
     status.textContent =
-      files.length + " document(s) found.";
 
-  } catch(error) {
-    status.textContent =
-      "Unable to load documents: " + error.message;
+      `${markdownFiles.length} document(s) loaded successfully.`;
+
+  } catch (error) {
+
+    showError(
+
+      "Unable to load documents: " + error.message
+
+    );
+
   }
+
 }
 
-loadDocuments();
+loadWebsite();
+
 </script>
 
 </body>
+
 </html>

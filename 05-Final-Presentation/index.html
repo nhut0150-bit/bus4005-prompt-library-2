@@ -1,72 +1,350 @@
-const container = document.getElementById("documents");
+padding: 15px;
 
-  try {
-    const api =
-      `https://api.github.com/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`;
+      border-radius: 8px;
 
-    const response = await fetch(api);
-
-    if(!response.ok){
-      throw new Error("Unable to access repository. Please try again later.");
     }
 
-    const data = await response.json();
-    const prefix = folder + "/";
+    footer {
 
-    const files = data.tree.filter(item =>
-      item.type === "blob" &&
-      item.path.startsWith(prefix) &&
-      item.path.toLowerCase().endsWith(".md")
-    );
+      text-align: center;
 
-    if(files.length === 0){
-      status.textContent =
-        "No Markdown files were found in this folder.";
-      return;
+      padding: 30px 15px;
+
+      color: #777;
+
+      font-size: 13px;
+
     }
 
-    files.sort((a,b) => a.path.localeCompare(b.path));
+    @media (max-width: 600px) {
 
-    for(const file of files){
-      const rawUrl =
-        "https://raw.githubusercontent.com/" +
-        owner + "/" + repo + "/" + branch + "/" +
-        file.path.split("/").map(encodeURIComponent).join("/");
+      header {
 
-      const fileResponse = await fetch(rawUrl);
+        padding: 45px 16px;
 
-      if(!fileResponse.ok) continue;
+      }
 
-      const markdown = await fileResponse.text();
+      header p {
 
-      const section = document.createElement("section");
-      section.className = "file";
+        font-size: 15px;
 
-      const heading = document.createElement("h2");
-      heading.textContent = file.path
-        .substring(prefix.length);
+      }
 
-      const content = document.createElement("div");
-      content.innerHTML = DOMPurify.sanitize(
-        marked.parse(markdown)
-      );
+      .container {
 
-      section.appendChild(heading);
-      section.appendChild(content);
-      container.appendChild(section);
+        width: calc(100% - 24px);
+
+        margin: 25px auto;
+
+      }
+
+      .file {
+
+        padding: 18px;
+
+      }
+
+      .file h2 {
+
+        font-size: 20px;
+
+      }
+
+      .file th,
+
+      .file td {
+
+        padding: 8px;
+
+        font-size: 13px;
+
+      }
+
     }
 
-    status.textContent =
-      files.length + " document(s) found.";
+  </style>
 
-  } catch(error) {
-    status.textContent =
-      "Unable to load documents: " + error.message;
-  }
-}
+</head>
 
-loadDocuments();
-</script>
+<body>
+
+  <header>
+
+    <h1>BUS4005 Prompt Library</h1>
+
+    <p>Retail HR Operations – Final Presentation</p>
+
+  </header>
+
+  <main class="container">
+
+    <div class="intro">
+
+      BUS4005 Assessment 1
+
+    </div>
+
+    <div id="status" role="status" aria-live="polite">
+
+      Loading documents...
+
+    </div>
+
+    <div id="documents"></div>
+
+  </main>
+
+  <footer>
+
+    BUS4005 | Retail HR Operations | Final Presentation
+
+  </footer>
+
+  <script defer>
+
+    // =====================================
+
+    // GITHUB REPOSITORY CONFIGURATION
+
+    // =====================================
+
+    const OWNER = "nhut0150-bit";
+
+    const REPO = "bus4005-prompt-library-2";
+
+    const BRANCH = "main";
+
+    const FOLDER = "05-Final-Presentation";
+
+    // =====================================
+
+    // PAGE ELEMENTS
+
+    // =====================================
+
+    const container = document.getElementById("documents");
+
+    const status = document.getElementById("status");
+
+    // =====================================
+
+    // LOAD MARKDOWN DOCUMENTS
+
+    // =====================================
+
+    async function loadDocuments() {
+
+      container.replaceChildren();
+
+      status.textContent = "Loading documents...";
+
+      try {
+
+        // Check required libraries
+
+        if (
+
+          typeof marked === "undefined" ||
+
+          typeof DOMPurify === "undefined"
+
+        ) {
+
+          throw new Error(
+
+            "Markdown libraries could not be loaded."
+
+          );
+
+        }
+
+        // GitHub API
+
+        const api =
+
+          `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
+
+        const response = await fetch(api, {
+
+          headers: {
+
+            Accept: "application/vnd.github+json"
+
+          }
+
+        });
+
+        if (!response.ok) {
+
+          throw new Error(
+
+            `GitHub API error: ${response.status}`
+
+          );
+
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data.tree)) {
+
+          throw new Error("Invalid repository response.");
+
+        }
+
+        // Find Markdown files in selected folder
+
+        const prefix = FOLDER + "/";
+
+        const files = data.tree.filter(item =>
+
+          item.type === "blob" &&
+
+          item.path.startsWith(prefix) &&
+
+          item.path.toLowerCase().endsWith(".md")
+     );
+ // Sort files alphabetically
+
+        files.sort((a, b) =>
+
+          a.path.localeCompare(b.path)
+
+        );
+
+        if (files.length === 0) {
+
+          status.textContent =
+
+            "No Markdown files were found in this folder.";
+
+          return;
+
+        }
+
+        let loaded = 0;
+
+        // =====================================
+
+        // LOAD EACH MARKDOWN FILE
+
+        // =====================================
+
+        for (const file of files) {
+
+          const encodedPath = file.path
+
+            .split("/")
+
+            .map(part => encodeURIComponent(part))
+
+            .join("/");
+
+          const rawUrl =
+
+            `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${encodedPath}`;
+
+          const fileResponse = await fetch(rawUrl);
+
+          if (!fileResponse.ok) {
+
+            console.error(
+
+              "Unable to load:",
+
+              file.path
+
+            );
+
+            continue;
+
+          }
+
+          const markdown = await fileResponse.text();
+
+          // Create document section
+
+          const section = document.createElement("section");
+
+          section.className = "file";
+
+          // File heading
+
+          const heading = document.createElement("h2");
+
+          heading.textContent = file.path
+
+            .substring(prefix.length)
+
+            .replace(/\.md$/i, "")
+
+            .replace(/[-_]/g, " ");
+
+          // Markdown content
+
+          const content = document.createElement("div");
+
+          const html = marked.parse(markdown);
+
+          content.innerHTML = DOMPurify.sanitize(html);
+
+          // Add content to page
+
+          section.appendChild(heading);
+
+          section.appendChild(content);
+
+          container.appendChild(section);
+
+          loaded++;
+
+        }
+
+        // =====================================
+
+        // UPDATE STATUS
+
+        // =====================================
+
+        if (loaded === 0) {
+
+          status.textContent =
+
+            "Unable to load Markdown documents.";
+
+        } else {
+
+          status.textContent =
+
+            `${loaded} document(s) found.`;
+
+        }
+
+      } catch (error) {
+
+        console.error("Loading error:", error);
+
+        status.textContent =
+
+          "Unable to load documents: " + error.message;
+
+        status.classList.add("error");
+
+      }
+
+    }
+
+    // =====================================
+// START AFTER LIBRARIES LOAD
+// =====================================
+
+window.addEventListener("DOMContentLoaded", () => {
+  loadDocuments();
+});
+
+  </script>
 
 </body>
+
 </html>
+        );

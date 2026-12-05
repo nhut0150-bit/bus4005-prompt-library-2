@@ -10,8 +10,6 @@
 
   <title>BUS4005 Prompt Library - Iterations</title>
 
-  <!-- Markdown libraries -->
-
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
@@ -34,6 +32,8 @@
 
       color: #333;
 
+      line-height: 1.6;
+
     }
 
     header {
@@ -44,7 +44,7 @@
 
       text-align: center;
 
-      padding: 40px 20px;
+      padding: 45px 20px;
 
     }
 
@@ -52,7 +52,9 @@
 
       margin: 0 0 12px;
 
-      font-size: 28px;
+      font-size: 30px;
+
+      font-weight: 700;
 
     }
 
@@ -60,17 +62,21 @@
 
       margin: 0;
 
-      font-size: 15px;
+      font-size: 16px;
+
+      opacity: 0.9;
 
     }
 
     main {
 
-      max-width: 900px;
+      max-width: 950px;
 
       margin: 40px auto;
 
       padding: 0 20px;
+
+      min-height: 300px;
 
     }
 
@@ -78,25 +84,25 @@
 
       text-align: center;
 
-      color: #666;
+      color: #777;
 
-      margin-bottom: 24px;
+      margin-bottom: 25px;
+
+      font-size: 15px;
 
     }
 
     .document {
 
-      background: white;
+      background: #fff;
 
-      padding: 28px;
+      padding: 30px;
 
-      margin-bottom: 24px;
+      margin-bottom: 25px;
 
-      border-radius: 10px;
+      border-radius: 12px;
 
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-
-      line-height: 1.7;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
 
       overflow-wrap: anywhere;
 
@@ -112,11 +118,29 @@
 
       margin-top: 0;
 
+      font-size: 23px;
+
     }
 
     .document h3 {
 
       color: #344c68;
+
+      margin-top: 25px;
+
+    }
+
+    .document p {
+
+      margin: 12px 0;
+
+    }
+
+    .document ul,
+
+    .document ol {
+
+      padding-left: 25px;
 
     }
 
@@ -124,9 +148,9 @@
 
       background: #f1f3f5;
 
-      padding: 15px;
+      padding: 16px;
 
-      border-radius: 6px;
+      border-radius: 8px;
 
       overflow-x: auto;
 
@@ -136,6 +160,20 @@
 
       font-family: monospace;
 
+      background: #f1f3f5;
+
+      padding: 2px 5px;
+
+      border-radius: 4px;
+
+    }
+
+    .document pre code {
+
+      padding: 0;
+
+      background: transparent;
+
     }
 
     .document table {
@@ -144,7 +182,7 @@
 
       border-collapse: collapse;
 
-      margin: 15px 0;
+      margin: 20px 0;
 
     }
 
@@ -166,13 +204,33 @@
 
     }
 
+    .document blockquote {
+
+      border-left: 4px solid #26364d;
+
+      margin-left: 0;
+
+      padding-left: 16px;
+
+      color: #666;
+
+    }
+
+    .document img {
+
+      max-width: 100%;
+
+      height: auto;
+
+    }
+
     footer {
 
       text-align: center;
 
-      color: #888;
-
       padding: 30px 15px;
+
+      color: #888;
 
       font-size: 13px;
 
@@ -180,15 +238,21 @@
 
     @media (max-width: 600px) {
 
+      header {
+
+        padding: 35px 15px;
+
+      }
+
       header h1 {
 
-        font-size: 23px;
+        font-size: 24px;
 
       }
 
       main {
 
-        margin: 24px auto;
+        margin: 25px auto;
 
         padding: 0 14px;
 
@@ -196,7 +260,18 @@
 
       .document {
 
-        padding: 18px;
+        padding: 20px;
+
+      }
+
+      .document h2 {
+
+        font-size: 20px;
+
+      }
+      .document table {
+
+        font-size: 13px;
 
       }
 
@@ -247,7 +322,16 @@
         const branch = "main";
 
         const folder = "03-Iterations";
-`https://api.github.com/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`;
+
+        const api =
+
+          "https://api.github.com/repos/" +
+
+          owner + "/" +
+
+          repo + "/git/trees/" +
+
+          branch + "?recursive=1";
 
         const response = await fetch(api);
 
@@ -255,7 +339,9 @@
 
           throw new Error(
 
-            "Unable to access repository. Please try again later."
+            "Unable to access GitHub repository. Status: " +
+
+            response.status
 
           );
 
@@ -263,43 +349,67 @@
 
         const data = await response.json();
 
+        if (!data.tree) {
+
+          throw new Error("GitHub repository tree was not found.");
+
+        }
+
         const prefix = folder + "/";
 
-        const files = data.tree.filter(item =>
+        const files = data.tree.filter(function(item) {
 
-          item.type === "blob" &&
+          return (
 
-          item.path.startsWith(prefix) &&
+            item.type === "blob" &&
 
-          item.path.toLowerCase().endsWith(".md")
+            item.path.startsWith(prefix) &&
 
-        );
+            item.path.toLowerCase().endsWith(".md")
+
+          );
+
+        });
 
         if (files.length === 0) {
 
-          status.textContent = "No Markdown files were found in this folder.";
+          status.textContent =
+
+            "No Markdown documents were found in this folder.";
 
           return;
 
         }
 
-        files.sort((a, b) =>
+        files.sort(function(a, b) {
 
-          a.path.localeCompare(b.path)
+          return a.path.localeCompare(b.path);
 
-        );
+        });
+
+        let loadedCount = 0;
 
         for (const file of files) {
 
+          const encodedPath = file.path
+
+            .split("/")
+
+            .map(encodeURIComponent)
+
+            .join("/");
+
           const rawUrl =
 
-            `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/` +
+            "https://raw.githubusercontent.com/" +
 
-            file.path.split("/")
+            owner + "/" +
 
-              .map(encodeURIComponent)
+            repo + "/" +
 
-              .join("/");
+            branch + "/" +
+
+            encodedPath;
 
           const fileResponse = await fetch(rawUrl);
 
@@ -317,7 +427,9 @@
 
           const heading = document.createElement("h2");
 
-          heading.textContent = file.path.substring(prefix.length);
+          heading.textContent =
+
+            file.path.substring(prefix.length);
 
           const content = document.createElement("div");
 
@@ -333,21 +445,26 @@
 
           container.appendChild(section);
 
+          loadedCount++;
+
         }
 
-        if (!container.children.length) {
+        if (loadedCount === 0) {
 
-          status.textContent = "Unable to display Markdown files.";
+          status.textContent =
+            "Unable to display Markdown documents.";
 
         } else {
 
           status.textContent =
 
-            container.children.length + " document(s) found.";
+            loadedCount + " document(s) found.";
 
         }
 
       } catch (error) {
+
+        console.error(error);
 
         status.textContent =
 
@@ -364,4 +481,3 @@
 </body>
 
 </html>
-        const api =

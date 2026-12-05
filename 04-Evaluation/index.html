@@ -1,72 +1,348 @@
-const container = document.getElementById("documents");
+<!DOCTYPE html>
 
-  try {
-    const api =
-      `https://api.github.com/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`;
+<html lang="en">
 
-    const response = await fetch(api);
+<head>
 
-    if(!response.ok){
-      throw new Error("Unable to access repository. Please try again later.");
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BUS4005 Prompt Library – Evaluation</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.6/purify.min.js"></script>
+
+  <style>
+
+    * {
+
+      box-sizing: border-box;
+
     }
 
-    const data = await response.json();
-    const prefix = folder + "/";
+    body {
 
-    const files = data.tree.filter(item =>
-      item.type === "blob" &&
-      item.path.startsWith(prefix) &&
-      item.path.toLowerCase().endsWith(".md")
-    );
+      margin: 0;
 
-    if(files.length === 0){
-      status.textContent =
-        "No Markdown files were found in this folder.";
-      return;
+      font-family: Arial, sans-serif;
+
+      background: #f5f5f1;
+
+      color: #333;
+
     }
 
-    files.sort((a,b) => a.path.localeCompare(b.path));
+    header {
 
-    for(const file of files){
-      const rawUrl =
-        "https://raw.githubusercontent.com/" +
-        owner + "/" + repo + "/" + branch + "/" +
-        file.path.split("/").map(encodeURIComponent).join("/");
+      background: #26364f;
 
-      const fileResponse = await fetch(rawUrl);
+      color: white;
 
-      if(!fileResponse.ok) continue;
+      text-align: center;
 
-      const markdown = await fileResponse.text();
+      padding: 45px 20px;
 
-      const section = document.createElement("section");
-      section.className = "file";
-
-      const heading = document.createElement("h2");
-      heading.textContent = file.path
-        .substring(prefix.length);
-
-      const content = document.createElement("div");
-      content.innerHTML = DOMPurify.sanitize(
-        marked.parse(markdown)
-      );
-
-      section.appendChild(heading);
-      section.appendChild(content);
-      container.appendChild(section);
     }
 
-    status.textContent =
-      files.length + " document(s) found.";
+    header h1 {
 
-  } catch(error) {
-    status.textContent =
-      "Unable to load documents: " + error.message;
-  }
-}
+      margin: 0 0 12px;
 
-loadDocuments();
-</script>
+      font-size: 30px;
+
+    }
+
+    header p {
+
+      margin: 0;
+
+      font-size: 17px;
+
+    }
+
+    main {
+
+      width: min(1000px, 92%);
+
+      margin: 40px auto;
+
+    }
+
+    #status {
+
+      text-align: center;
+
+      color: #666;
+
+      margin: 20px 0;
+
+    }
+
+    .file {
+
+      background: white;
+
+      padding: 28px;
+
+      margin-bottom: 25px;
+
+      border-radius: 12px;
+
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+
+      overflow-wrap: anywhere;
+
+    }
+
+    .file h2 {
+
+      color: #26364f;
+
+      border-bottom: 1px solid #ddd;
+
+      padding-bottom: 12px;
+
+      font-size: 22px;
+
+    }
+
+    .file table {
+
+      width: 100%;
+
+      border-collapse: collapse;
+
+      display: block;
+
+      overflow-x: auto;
+
+    }
+
+    .file th,
+
+    .file td {
+
+      border: 1px solid #ddd;
+
+      padding: 10px;
+
+      text-align: left;
+
+    }
+
+    .file th {
+
+      background: #e9edf3;
+
+    }
+
+    .file pre {
+
+      overflow-x: auto;
+
+      padding: 15px;
+
+      background: #f1f1f1;
+
+      border-radius: 6px;
+
+    }
+
+    footer {
+
+      text-align: center;
+
+      padding: 25px;
+
+      color: #777;
+
+    }
+
+    @media (max-width: 600px) {
+
+      header h1 {
+
+        font-size: 24px;
+
+      }
+
+      .file {
+
+        padding: 18px;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+
+    <h1>BUS4005 Prompt Library</h1>
+
+    <p>Retail HR Operations – Evaluation</p>
+
+  </header>
+
+  <main>
+
+    <p id="status">Loading documents...</p>
+
+    <div id="documents"></div>
+
+  </main>
+
+  <footer>
+
+    BUS4005 Assessment 1
+
+  </footer>
+
+  <script>
+
+    const OWNER = "nhut0150-bit";
+
+    const REPO = "bus4005-prompt-library-2";
+
+    const BRANCH = "main";
+
+    const FOLDER = "04-Evaluation";
+
+    async function loadDocuments() {
+
+      const container = document.getElementById("documents");
+
+      const status = document.getElementById("status");
+
+      container.innerHTML = "";
+
+      try {
+
+        const api =
+
+          `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
+
+        const response = await fetch(api);
+
+        if (!response.ok) {
+
+          throw new Error(
+
+            `GitHub API error: ${response.status}`
+
+          );
+
+        }
+
+        const data = await response.json();
+if (!data.tree) {
+  throw new Error("Unable to read repository files.");
+
+        }
+
+        const prefix = FOLDER + "/";
+
+        const files = data.tree.filter(item =>
+
+          item.type === "blob" &&
+
+          item.path.startsWith(prefix) &&
+
+          item.path.toLowerCase().endsWith(".md")
+
+        );
+
+        if (files.length === 0) {
+
+          status.textContent =
+
+            "No Markdown files were found in this folder.";
+
+          return;
+
+        }
+
+        files.sort((a, b) =>
+
+          a.path.localeCompare(b.path)
+
+        );
+
+        for (const file of files) {
+
+          const rawUrl =
+
+            `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/` +
+
+            file.path.split("/")
+
+              .map(encodeURIComponent)
+
+              .join("/");
+
+          const fileResponse = await fetch(rawUrl);
+
+          if (!fileResponse.ok) {
+
+            continue;
+
+          }
+
+          const markdown = await fileResponse.text();
+
+          const section = document.createElement("section");
+
+          section.className = "file";
+
+          const heading = document.createElement("h2");
+
+          heading.textContent =
+
+            file.path.substring(prefix.length);
+
+          const content = document.createElement("div");
+
+          content.innerHTML = DOMPurify.sanitize(
+
+            marked.parse(markdown)
+
+          );
+
+          section.appendChild(heading);
+
+          section.appendChild(content);
+
+          container.appendChild(section);
+
+        }
+
+        status.textContent =
+
+          `${container.children.length} document(s) found.`;
+
+      } catch (error) {
+
+        console.error(error);
+
+        status.textContent =
+
+          "Unable to load documents: " + error.message;
+
+      }
+
+    }
+
+    loadDocuments();
+
+  </script>
 
 </body>
+
 </html>
+          

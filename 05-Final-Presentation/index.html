@@ -1,3 +1,272 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BUS4005 Prompt Library | Final Presentation</title>
+
+  <meta name="description" content="BUS4005 Retail HR Operations - Final Presentation">
+
+  <!-- Markdown libraries -->
+
+  <script
+
+    src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"
+
+    defer>
+
+  </script>
+
+  <script
+
+    src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"
+
+    defer>
+
+  </script>
+
+  <style>
+
+    * {
+
+      box-sizing: border-box;
+
+    }
+
+    body {
+
+      margin: 0;
+
+      padding: 0;
+
+      font-family: Arial, Helvetica, sans-serif;
+
+      background: #f5f5f2;
+
+      color: #252525;
+
+      line-height: 1.7;
+
+    }
+
+    header {
+
+      background: #263750;
+
+      color: white;
+
+      text-align: center;
+
+      padding: 65px 20px;
+
+    }
+
+    header h1 {
+
+      margin: 0;
+
+      font-size: clamp(25px, 4vw, 40px);
+
+      font-weight: 700;
+
+    }
+
+    header p {
+
+      margin: 12px 0 0;
+
+      font-size: 18px;
+
+      color: #e2e8f0;
+
+    }
+
+    .container {
+
+      width: min(100% - 32px, 1050px);
+
+      margin: 40px auto;
+
+    }
+
+    .intro {
+
+      text-align: center;
+
+      color: #777;
+
+      margin-bottom: 30px;
+
+    }
+
+    #status {
+
+      text-align: center;
+
+      padding: 20px;
+
+      color: #555;
+
+      font-size: 15px;
+
+    }
+
+    #documents {
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 25px;
+
+    }
+
+    .file {
+
+      background: white;
+
+      padding: 30px;
+
+      border-radius: 12px;
+
+      box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+
+      overflow-wrap: anywhere;
+
+    }
+
+    .file h2 {
+
+      color: #263750;
+
+      border-bottom: 2px solid #e8e8e8;
+
+      padding-bottom: 12px;
+
+      margin-top: 0;
+
+      font-size: 23px;
+
+    }
+
+    .file h1,
+
+    .file h3,
+
+    .file h4 {
+
+      color: #263750;
+
+    }
+
+    .file h3 {
+
+      margin-top: 28px;
+
+    }
+
+    .file p {
+
+      margin: 12px 0;
+
+    }
+
+    .file table {
+
+      width: 100%;
+
+      border-collapse: collapse;
+
+      display: block;
+
+      overflow-x: auto;
+
+      margin: 20px 0;
+
+    }
+
+    .file th,
+
+    .file td {
+
+      border: 1px solid #ddd;
+
+      padding: 10px;
+
+      text-align: left;
+
+    }
+
+    .file th {
+
+      background: #263750;
+
+      color: white;
+
+    }
+
+    .file blockquote {
+
+      border-left: 4px solid #263750;
+
+      padding: 10px 18px;
+
+      margin-left: 0;
+
+      background: #f5f6f8;
+
+    }
+
+    .file pre {
+
+      background: #f0f1f3;
+
+      padding: 16px;
+
+      border-radius: 8px;
+
+      overflow-x: auto;
+
+    }
+
+    .file code {
+
+      font-family: Consolas, monospace;
+
+      background: #f0f1f3;
+
+      padding: 2px 5px;
+
+      border-radius: 4px;
+
+    }
+
+    .file pre code {
+
+      padding: 0;
+
+      background: transparent;
+
+    }
+
+    .file a {
+
+      color: #315c91;
+
+      overflow-wrap: anywhere;
+
+    }
+
+    .error {
+
+      color: #b42318;
+
+      background: #fff0ee;
 padding: 15px;
 
       border-radius: 8px;

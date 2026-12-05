@@ -521,294 +521,361 @@
   </footer>
 
   <!-- Load Markdown libraries before the application script. -->
+<script>
 
-  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+"use strict";
 
-  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+// GitHub repository settings
 
-  <script>
+const OWNER = "nhut0150-bit";
 
-    "use strict";
+const REPO = "bus4005-prompt-library-2";
 
-    const OWNER = "nhut0150-bit";
+const BRANCH = "main";
 
-    const REPO = "bus4005-prompt-library-2";
+const FOLDER = "05-Final-Presentation";
 
-    const BRANCH = "main";
+const API_URL =
 
-    const FOLDER = "05-Final-Presentation";
+  `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
 
-    const API_URL =
+const RAW_BASE =
 
-      `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
+  `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
 
-    const RAW_BASE =
+const statusElement = document.getElementById("status");
 
-      `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
+const documentsElement = document.getElementById("documents");
 
-    const statusElement = document.getElementById("status");
+// Update status message
 
-    const documentsElement = document.getElementById("documents");
+function setStatus(message, type = "") {
 
-    function setStatus(message, type = "") {
+  statusElement.textContent = message;
 
-      statusElement.textContent = message;
+  statusElement.className = "status";
 
-      statusElement.className = "status";
+  if (type) {
 
-      if (type) {
+    statusElement.classList.add(type);
 
-        statusElement.classList.add(type);
+  }
+
+}
+
+// Load external libraries safely
+
+function loadScript(url) {
+
+  return new Promise((resolve, reject) => {
+
+    const script = document.createElement("script");
+
+    const timeout = setTimeout(() => {
+
+      script.remove();
+
+      reject(new Error("Library loading timed out."));
+
+    }, 15000);
+
+    script.src = url;
+
+    script.onload = () => {
+
+      clearTimeout(timeout);
+
+      resolve();
+
+    };
+
+    script.onerror = () => {
+
+      clearTimeout(timeout);
+
+      reject(new Error("Could not load library: " + url));
+
+    };
+
+    document.head.appendChild(script);
+
+  });
+
+}
+
+// Format document title
+
+function getFileName(path) {
+
+  return path
+
+    .split("/")
+
+    .pop()
+
+    .replace(/\.md$/i, "")
+
+    .replace(/[-_]/g, " ");
+
+}
+
+// Create document card
+
+function createDocumentCard(path, markdown) {
+
+  const article = document.createElement("article");
+
+  article.className = "document";
+
+  const heading = document.createElement("h2");
+
+  heading.className = "document-title";
+
+  heading.textContent = getFileName(path);
+
+  const content = document.createElement("div");
+
+  content.className = "markdown-body";
+
+  const html = marked.parse(markdown);
+
+  content.innerHTML = DOMPurify.sanitize(html);
+
+  content.querySelectorAll("a").forEach(link => {
+
+    link.setAttribute("target", "_blank");
+
+    link.setAttribute("rel", "noopener noreferrer");
+
+  });
+
+  article.appendChild(heading);
+
+  article.appendChild(content);
+
+  return article;
+
+}
+
+// Fetch Markdown content
+
+async function fetchMarkdownFile(file) {
+
+  const encodedPath = file.path
+
+    .split("/")
+
+    .map(encodeURIComponent)
+
+    .join("/");
+
+  const response = await fetch(RAW_BASE + encodedPath);
+
+  if (!response.ok) {
+
+    throw new Error(
+
+      "Cannot load " + file.path + ": HTTP " + response.status
+
+    );
+
+  }
+
+  return await response.text();
+
+}
+
+// Main loading function
+
+async function loadDocuments() {
+
+  documentsElement.replaceChildren();
+
+  setStatus("Loading Markdown libraries...");
+
+  try {
+
+    await loadScript(
+
+      "https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"
+
+    );
+
+    await loadScript(
+
+      "https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"
+
+    );
+
+    if (
+
+      typeof marked === "undefined" ||
+typeof DOMPurify === "undefined"
+
+    ) {
+
+      throw new Error("Markdown libraries are unavailable.");
+
+    }
+
+    setStatus("Connecting to GitHub...");
+
+    const response = await fetch(API_URL, {
+
+      headers: {
+
+        Accept: "application/vnd.github+json"
 
       }
 
-    }
+    });
 
-    function displayError(message) {
+    if (!response.ok) {
 
-      setStatus(message, "error");
-
-    }
-
-    function getFileName(path) {
-
-      const fileName = path.split("/").pop();
-
-      return fileName
-
-        .replace(/\.md$/i, "")
-
-        .replace(/[-_]/g, " ");
-
-    }
-
-    function createDocumentCard(fileName, markdown) {
-
-      const article = document.createElement("article");
-
-      article.className = "document";
-
-      const heading = document.createElement("h2");
-
-      heading.className = "document-title";
-
-      heading.textContent = getFileName(fileName);
-
-      const content = document.createElement("div");
-
-      content.className = "markdown-body";
-
-      const renderedMarkdown = marked.parse(markdown);
-
-      content.innerHTML = DOMPurify.sanitize(renderedMarkdown);
-
-      // Make links open in a new tab safely.
-
-      content.querySelectorAll("a").forEach((link) => {
-
-        link.setAttribute("target", "_blank");
-
-        link.setAttribute("rel", "noopener noreferrer");
-
-      });
-
-      article.appendChild(heading);
-
-      article.appendChild(content);
-
-      return article;
-
-    }
-
-    async function fetchMarkdownFile(file) {
-
-      const encodedPath = file.path
-
-        .split("/")
-
-        .map(encodeURIComponent)
-
-        .join("/");
-
-      const response = await fetch(RAW_BASE + encodedPath);
-
-      if (!response.ok) {
+      if (response.status === 403 || response.status === 429) {
 
         throw new Error(
 
-          `Could not load ${file.path} (${response.status})`
+          "GitHub API rate limit reached. Please try again later."
 
         );
 
       }
 
-      return await response.text();
+      throw new Error(
+
+        "GitHub API error: HTTP " + response.status
+
+      );
 
     }
 
-    async function loadDocuments() {
+    const data = await response.json();
 
-      documentsElement.replaceChildren();
+    if (!Array.isArray(data.tree)) {
 
-      if (typeof marked === "undefined" ||
+      throw new Error("Invalid GitHub file list.");
 
-          typeof DOMPurify === "undefined") {
+    }
 
-        displayError(
+    // Find all Markdown files in this folder and subfolders
 
-          "Markdown libraries could not be loaded. Please check your internet connection or CDN access."
+    const markdownFiles = data.tree
 
-        );
+      .filter(file =>
 
-        return;
+        file.type === "blob" &&
 
-      }
-      setStatus("Connecting to GitHub and finding Markdown files…");
+        file.path.startsWith(FOLDER + "/") &&
+
+        /\.md$/i.test(file.path)
+
+      )
+
+      .sort((a, b) => a.path.localeCompare(b.path));
+
+    if (markdownFiles.length === 0) {
+
+      setStatus("No Markdown files found.", "error");
+
+      return;
+
+    }
+
+    setStatus(
+
+      `Found ${markdownFiles.length} document(s). Loading...`
+
+    );
+
+    let loadedCount = 0;
+
+    const failedFiles = [];
+
+    for (const file of markdownFiles) {
 
       try {
 
-        const response = await fetch(API_URL, {
+        const markdown = await fetchMarkdownFile(file);
 
-          headers: {
+        const card = createDocumentCard(
 
-            "Accept": "application/vnd.github+json"
+          file.path,
 
-          }
+          markdown
 
-        });
+        );
 
-        if (!response.ok) {
+        documentsElement.appendChild(card);
 
-          if (response.status === 403 || response.status === 429) {
-
-            throw new Error(
-
-              "GitHub API rate limit reached. Please try again later."
-
-            );
-
-          }
-
-          throw new Error(
-
-            `GitHub API returned an error (${response.status}).`
-
-          );
-
-        }
-
-        const data = await response.json();
-
-        if (!Array.isArray(data.tree)) {
-
-          throw new Error("GitHub returned an unexpected file list.");
-
-        }
-
-        const markdownFiles = data.tree
-
-          .filter((file) => {
-
-            return (
-
-              file.type === "blob" &&
-
-              file.path.startsWith(FOLDER + "/") &&
-
-              /\.md$/i.test(file.path)
-
-            );
-
-          })
-
-          .sort((a, b) => a.path.localeCompare(b.path.localeCompare(b.path));
-
-        if (markdownFiles.length === 0) {
-
-          documentsElement.innerHTML =
-
-            '<div class="empty">No Markdown files were found in this folder.</div>';
-
-          setStatus("No Markdown documents found.", "error");
-
-          return;
-
-        }
-
-        let loadedCount = 0;
-
-        const failedFiles = [];
-
-        for (const file of markdownFiles) {
-
-          try {
-
-            const markdown = await fetchMarkdownFile(file);
-
-            const card = createDocumentCard(file.path, markdown);
-
-            documentsElement.appendChild(card);
-
-            loadedCount++;
-
-          } catch (error) {
-
-            console.error(error);
-
-            failedFiles.push(file.path);
-
-          }
-
-        }
-
-        if (loadedCount === 0) {
-
-          displayError(
-
-            "The Markdown files were found, but none could be loaded. Check the file paths and repository permissions."
-
-          );
-
-          return;
-
-        }
-
-        if (failedFiles.length > 0) {
-
-          setStatus(
-
-            `${loadedCount} document(s) loaded. ${failedFiles.length} file(s) could not be loaded: ${failedFiles.join(", ")}`,
-
-            "error"
-
-          );
-
-        } else {
-
-          setStatus(
-
-            `${loadedCount} Markdown document(s) loaded successfully.`,
-
-            "success"
-
-          );
-
-        }
+        loadedCount++;
 
       } catch (error) {
 
-        console.error("Document loading error:", error);
+        console.error(error);
 
-        displayError(error.message || "An unexpected error occurred.");
+        failedFiles.push(file.path);
 
       }
 
     }
 
-    loadDocuments();
+    if (loadedCount === 0) {
 
-  </script>
+      throw new Error(
+
+        "Markdown files were found, but none could be displayed."
+
+      );
+
+    }
+
+    if (failedFiles.length > 0) {
+
+      setStatus(
+
+        `Loaded ${loadedCount} document(s). Failed: ${failedFiles.join(", ")}`,
+
+        "error"
+
+      );
+
+    } else {
+
+      setStatus(
+
+        `Successfully loaded ${loadedCount} Markdown document(s).`,
+
+        "success"
+
+      );
+
+    }
+
+  } catch (error) {
+
+    console.error("Document loading error:", error);
+
+    setStatus(
+
+      "Error: " + error.message,
+
+      "error"
+
+    );
+
+  }
+
+}
+
+// Start loading
+
+loadDocuments();
+
+</script>
 
 </body>
 
 </html>
+
+    

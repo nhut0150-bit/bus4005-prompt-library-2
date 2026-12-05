@@ -8,29 +8,35 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>BUS4005 Prompt Library | Final Presentation</title>
+  <meta name="theme-color" content="#263750">
 
-  <meta name="description" content="BUS4005 Retail HR Operations - Final Presentation">
-
-  <!-- Markdown libraries -->
-
-  <script
-
-    src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"
-
-    defer>
-
-  </script>
-
-  <script
-
-    src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"
-
-    defer>
-
-  </script>
+  <title>BUS4005 – Final Presentation</title>
 
   <style>
+
+    :root {
+
+      --navy: #263750;
+
+      --navy-light: #354c6b;
+
+      --background: #f4f5f7;
+
+      --surface: #ffffff;
+
+      --text: #273142;
+
+      --muted: #687386;
+
+      --border: #e3e7ed;
+
+      --accent: #5479a6;
+
+      --radius: 14px;
+
+      --shadow: 0 5px 22px rgba(30, 45, 65, 0.07);
+
+    }
 
     * {
 
@@ -38,31 +44,57 @@
 
     }
 
+    html {
+
+      scroll-behavior: smooth;
+
+    }
+
     body {
 
       margin: 0;
 
-      padding: 0;
+      background: var(--background);
+
+      color: var(--text);
 
       font-family: Arial, Helvetica, sans-serif;
 
-      background: #f5f5f2;
-
-      color: #252525;
-
-      line-height: 1.7;
+      line-height: 1.65;
 
     }
 
     header {
 
-      background: #263750;
+      background: var(--navy);
 
       color: white;
 
-      text-align: center;
+      padding: 42px 20px;
 
-      padding: 65px 20px;
+    }
+
+    .header-inner {
+
+      max-width: 1080px;
+
+      margin: 0 auto;
+
+    }
+
+    .eyebrow {
+
+      margin: 0 0 8px;
+
+      color: #c7d5e7;
+
+      font-size: 0.82rem;
+
+      font-weight: 700;
+
+      letter-spacing: 0.12em;
+
+      text-transform: uppercase;
 
     }
 
@@ -70,218 +102,320 @@
 
       margin: 0;
 
-      font-size: clamp(25px, 4vw, 40px);
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
 
-      font-weight: 700;
+      line-height: 1.2;
 
     }
 
     header p {
 
-      margin: 12px 0 0;
+      max-width: 680px;
 
-      font-size: 18px;
+      margin: 14px 0 0;
 
-      color: #e2e8f0;
+      color: #e0e8f1;
+
+      font-size: 1rem;
 
     }
 
-    .container {
+    main {
 
-      width: min(100% - 32px, 1050px);
+      width: min(1080px, calc(100% - 32px));
 
-      margin: 40px auto;
+      margin: 32px auto 64px;
 
     }
 
     .intro {
 
-      text-align: center;
-
-      color: #777;
-
-      margin-bottom: 30px;
+      margin-bottom: 24px;
 
     }
 
-    #status {
+    .intro h2 {
 
-      text-align: center;
+      margin: 0 0 6px;
 
-      padding: 20px;
-
-      color: #555;
-
-      font-size: 15px;
+      font-size: 1.45rem;
 
     }
 
-    #documents {
+    .intro p {
 
-      display: flex;
+      margin: 0;
 
-      flex-direction: column;
-
-      gap: 25px;
+      color: var(--muted);
 
     }
 
-    .file {
+    .status {
 
-      background: white;
+      margin: 20px 0;
 
-      padding: 30px;
+      padding: 14px 16px;
 
-      border-radius: 12px;
+      border: 1px solid var(--border);
 
-      box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+      border-radius: 10px;
+
+      background: var(--surface);
+
+      color: var(--muted);
+
+      font-size: 0.92rem;
+
+    }
+
+    .status.error {
+
+      border-color: #e6b9b9;
+
+      background: #fff7f7;
+
+      color: #9b3030;
+
+    }
+
+    .status.success {
+
+      border-color: #b9d9c4;
+
+      background: #f4fbf6;
+
+      color: #28633d;
+
+    }
+
+    .documents {
+
+      display: grid;
+
+      gap: 22px;
+
+    }
+
+    .document {
+
+      min-width: 0;
+
+      padding: clamp(20px, 4vw, 34px);
+
+      border: 1px solid var(--border);
+
+      border-radius: var(--radius);
+
+      background: var(--surface);
+
+      box-shadow: var(--shadow);
 
       overflow-wrap: anywhere;
 
     }
 
-    .file h2 {
+    .document-title {
 
-      color: #263750;
+      margin: 0 0 22px;
 
-      border-bottom: 2px solid #e8e8e8;
+      padding-bottom: 14px;
 
-      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+
+      color: var(--navy);
+
+      font-size: 1.35rem;
+
+    }
+
+    .markdown-body > :first-child {
 
       margin-top: 0;
 
-      font-size: 23px;
+    }
+
+    .markdown-body h1,
+
+    .markdown-body h2,
+
+    .markdown-body h3,
+
+    .markdown-body h4 {
+
+      color: var(--navy);
+
+      line-height: 1.35;
 
     }
 
-    .file h1,
+    .markdown-body h1 {
 
-    .file h3,
-
-    .file h4 {
-
-      color: #263750;
+      font-size: 1.8rem;
 
     }
 
-    .file h3 {
+    .markdown-body h2 {
+      margin-top: 30px;
 
-      margin-top: 28px;
+      font-size: 1.45rem;
 
     }
 
-    .file p {
+    .markdown-body h3 {
+
+      margin-top: 24px;
+
+      font-size: 1.15rem;
+
+    }
+
+    .markdown-body p {
 
       margin: 12px 0;
 
     }
 
-    .file table {
+    .markdown-body a {
 
-      width: 100%;
-
-      border-collapse: collapse;
-
-      display: block;
-
-      overflow-x: auto;
-
-      margin: 20px 0;
-
-    }
-
-    .file th,
-
-    .file td {
-
-      border: 1px solid #ddd;
-
-      padding: 10px;
-
-      text-align: left;
-
-    }
-
-    .file th {
-
-      background: #263750;
-
-      color: white;
-
-    }
-
-    .file blockquote {
-
-      border-left: 4px solid #263750;
-
-      padding: 10px 18px;
-
-      margin-left: 0;
-
-      background: #f5f6f8;
-
-    }
-
-    .file pre {
-
-      background: #f0f1f3;
-
-      padding: 16px;
-
-      border-radius: 8px;
-
-      overflow-x: auto;
-
-    }
-
-    .file code {
-
-      font-family: Consolas, monospace;
-
-      background: #f0f1f3;
-
-      padding: 2px 5px;
-
-      border-radius: 4px;
-
-    }
-
-    .file pre code {
-
-      padding: 0;
-
-      background: transparent;
-
-    }
-
-    .file a {
-
-      color: #315c91;
+      color: var(--accent);
 
       overflow-wrap: anywhere;
 
     }
 
-    .error {
+    .markdown-body img {
 
-      color: #b42318;
+      display: block;
 
-      background: #fff0ee;
-padding: 15px;
+      max-width: 100%;
+
+      height: auto;
+
+      margin: 18px auto;
 
       border-radius: 8px;
 
     }
 
-    footer {
+    .markdown-body blockquote {
+
+      margin: 20px 0;
+
+      padding: 12px 18px;
+
+      border-left: 4px solid var(--accent);
+
+      background: #f4f7fa;
+
+      color: #526174;
+
+    }
+
+    .markdown-body ul,
+
+    .markdown-body ol {
+
+      padding-left: 26px;
+
+    }
+
+    .markdown-body li {
+
+      margin: 5px 0;
+
+    }
+
+    .markdown-body table {
+
+      width: 100%;
+
+      border-collapse: collapse;
+
+      margin: 20px 0;
+
+      font-size: 0.94rem;
+
+    }
+
+    .markdown-body th,
+
+    .markdown-body td {
+
+      padding: 11px 13px;
+
+      border: 1px solid var(--border);
+
+      text-align: left;
+
+      vertical-align: top;
+
+    }
+
+    .markdown-body th {
+
+      background: #edf1f6;
+
+      color: var(--navy);
+
+    }
+
+    .markdown-body pre {
+
+      max-width: 100%;
+
+      padding: 16px;
+
+      border-radius: 8px;
+
+      background: #202b3a;
+
+      color: #f3f5f8;
+
+      overflow-x: auto;
+
+    }
+
+    .markdown-body code {
+
+      font-family: Consolas, Monaco, monospace;
+
+    }
+
+    .markdown-body :not(pre) > code {
+
+      padding: 2px 5px;
+
+      border-radius: 4px;
+
+      background: #edf1f6;
+
+    }
+
+    .empty {
+
+      padding: 30px;
+
+      border: 1px dashed var(--border);
+
+      border-radius: var(--radius);
+
+      color: var(--muted);
 
       text-align: center;
 
-      padding: 30px 15px;
+    }
 
-      color: #777;
+    footer {
 
-      font-size: 13px;
+      padding: 24px 16px;
+
+      background: var(--navy);
+
+      color: #d7e0eb;
+
+      text-align: center;
+
+      font-size: 0.88rem;
 
     }
 
@@ -289,43 +423,43 @@ padding: 15px;
 
       header {
 
-        padding: 45px 16px;
+        padding: 30px 18px;
 
       }
 
-      header p {
-
-        font-size: 15px;
-
-      }
-
-      .container {
+      main {
 
         width: calc(100% - 24px);
 
-        margin: 25px auto;
+        margin-top: 22px;
 
       }
 
-      .file {
+      .document {
 
         padding: 18px;
 
       }
 
-      .file h2 {
+      .markdown-body table {
 
-        font-size: 20px;
+        display: block;
+
+        overflow-x: auto;
+
+        white-space: nowrap;
 
       }
 
-      .file th,
+      .markdown-body h1 {
 
-      .file td {
+        font-size: 1.5rem;
 
-        padding: 8px;
+      }
 
-        font-size: 13px;
+      .markdown-body h2 {
+
+        font-size: 1.25rem;
 
       }
 
@@ -339,43 +473,62 @@ padding: 15px;
 
   <header>
 
-    <h1>BUS4005 Prompt Library</h1>
+    <div class="header-inner">
 
-    <p>Retail HR Operations – Final Presentation</p>
+      <p class="eyebrow">BUS4005 · Prompt Library</p>
+
+      <h1>Final Presentation</h1>
+
+      <p>
+
+        Presentation materials, notes and supporting documents.
+
+      </p>
+
+    </div>
 
   </header>
 
-  <main class="container">
+  <main>
 
-    <div class="intro">
+    <section class="intro">
 
-      BUS4005 Assessment 1
+      <h2>Presentation Documents</h2>
+
+      <p>
+
+        Documents in this folder are loaded automatically and displayed below.
+
+      </p>
+
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite">
+
+      Loading presentation documents…
 
     </div>
+    <section id="documents" class="documents" aria-label="Presentation documents">
 
-    <div id="status" role="status" aria-live="polite">
-
-      Loading documents...
-
-    </div>
-
-    <div id="documents"></div>
+    </section>
 
   </main>
 
   <footer>
 
-    BUS4005 | Retail HR Operations | Final Presentation
+    BUS4005 · Final Presentation
 
   </footer>
 
-  <script defer>
+  <!-- Load Markdown libraries before the application script. -->
 
-    // =====================================
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 
-    // GITHUB REPOSITORY CONFIGURATION
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 
-    // =====================================
+  <script>
+
+    "use strict";
 
     const OWNER = "nhut0150-bit";
 
@@ -385,59 +538,140 @@ padding: 15px;
 
     const FOLDER = "05-Final-Presentation";
 
-    // =====================================
+    const API_URL =
 
-    // PAGE ELEMENTS
+      `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
 
-    // =====================================
+    const RAW_BASE =
 
-    const container = document.getElementById("documents");
+      `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
 
-    const status = document.getElementById("status");
+    const statusElement = document.getElementById("status");
 
-    // =====================================
+    const documentsElement = document.getElementById("documents");
 
-    // LOAD MARKDOWN DOCUMENTS
+    function setStatus(message, type = "") {
 
-    // =====================================
+      statusElement.textContent = message;
+
+      statusElement.className = "status";
+
+      if (type) {
+
+        statusElement.classList.add(type);
+
+      }
+
+    }
+
+    function displayError(message) {
+
+      setStatus(message, "error");
+
+    }
+
+    function getFileName(path) {
+
+      const fileName = path.split("/").pop();
+
+      return fileName
+
+        .replace(/\.md$/i, "")
+
+        .replace(/[-_]/g, " ");
+
+    }
+
+    function createDocumentCard(fileName, markdown) {
+
+      const article = document.createElement("article");
+
+      article.className = "document";
+
+      const heading = document.createElement("h2");
+
+      heading.className = "document-title";
+
+      heading.textContent = getFileName(fileName);
+
+      const content = document.createElement("div");
+
+      content.className = "markdown-body";
+
+      const renderedMarkdown = marked.parse(markdown);
+
+      content.innerHTML = DOMPurify.sanitize(renderedMarkdown);
+
+      // Make links open in a new tab safely.
+
+      content.querySelectorAll("a").forEach((link) => {
+
+        link.setAttribute("target", "_blank");
+
+        link.setAttribute("rel", "noopener noreferrer");
+
+      });
+
+      article.appendChild(heading);
+
+      article.appendChild(content);
+
+      return article;
+
+    }
+
+    async function fetchMarkdownFile(file) {
+
+      const encodedPath = file.path
+
+        .split("/")
+
+        .map(encodeURIComponent)
+
+        .join("/");
+
+      const response = await fetch(RAW_BASE + encodedPath);
+
+      if (!response.ok) {
+
+        throw new Error(
+
+          `Could not load ${file.path} (${response.status})`
+
+        );
+
+      }
+
+      return await response.text();
+
+    }
 
     async function loadDocuments() {
 
-      container.replaceChildren();
+      documentsElement.replaceChildren();
 
-      status.textContent = "Loading documents...";
+      if (typeof marked === "undefined" ||
+
+          typeof DOMPurify === "undefined") {
+
+        displayError(
+
+          "Markdown libraries could not be loaded. Please check your internet connection or CDN access."
+
+        );
+
+        return;
+
+      }
+      setStatus("Connecting to GitHub and finding Markdown files…");
 
       try {
 
-        // Check required libraries
-
-        if (
-
-          typeof marked === "undefined" ||
-
-          typeof DOMPurify === "undefined"
-
-        ) {
-
-          throw new Error(
-
-            "Markdown libraries could not be loaded."
-
-          );
-
-        }
-
-        // GitHub API
-
-        const api =
-
-          `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
-
-        const response = await fetch(api, {
+        const response = await fetch(API_URL, {
 
           headers: {
 
-            Accept: "application/vnd.github+json"
+            "Accept": "application/vnd.github+json"
 
           }
 
@@ -445,9 +679,19 @@ padding: 15px;
 
         if (!response.ok) {
 
+          if (response.status === 403 || response.status === 429) {
+
+            throw new Error(
+
+              "GitHub API rate limit reached. Please try again later."
+
+            );
+
+          }
+
           throw new Error(
 
-            `GitHub API error: ${response.status}`
+            `GitHub API returned an error (${response.status}).`
 
           );
 
@@ -457,163 +701,114 @@ padding: 15px;
 
         if (!Array.isArray(data.tree)) {
 
-          throw new Error("Invalid repository response.");
+          throw new Error("GitHub returned an unexpected file list.");
 
         }
 
-        // Find Markdown files in selected folder
+        const markdownFiles = data.tree
 
-        const prefix = FOLDER + "/";
+          .filter((file) => {
 
-        const files = data.tree.filter(item =>
+            return (
 
-          item.type === "blob" &&
+              file.type === "blob" &&
 
-          item.path.startsWith(prefix) &&
+              file.path.startsWith(FOLDER + "/") &&
 
-          item.path.toLowerCase().endsWith(".md")
-     );
- // Sort files alphabetically
+              /\.md$/i.test(file.path)
 
-        files.sort((a, b) =>
+            );
 
-          a.path.localeCompare(b.path)
+          })
 
-        );
+          .sort((a, b) => a.path.localeCompare(b.path.localeCompare(b.path));
 
-        if (files.length === 0) {
+        if (markdownFiles.length === 0) {
 
-          status.textContent =
+          documentsElement.innerHTML =
 
-            "No Markdown files were found in this folder.";
+            '<div class="empty">No Markdown files were found in this folder.</div>';
+
+          setStatus("No Markdown documents found.", "error");
 
           return;
 
         }
 
-        let loaded = 0;
+        let loadedCount = 0;
 
-        // =====================================
+        const failedFiles = [];
 
-        // LOAD EACH MARKDOWN FILE
+        for (const file of markdownFiles) {
 
-        // =====================================
+          try {
 
-        for (const file of files) {
+            const markdown = await fetchMarkdownFile(file);
 
-          const encodedPath = file.path
+            const card = createDocumentCard(file.path, markdown);
 
-            .split("/")
+            documentsElement.appendChild(card);
 
-            .map(part => encodeURIComponent(part))
+            loadedCount++;
 
-            .join("/");
+          } catch (error) {
 
-          const rawUrl =
+            console.error(error);
 
-            `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${encodedPath}`;
-
-          const fileResponse = await fetch(rawUrl);
-
-          if (!fileResponse.ok) {
-
-            console.error(
-
-              "Unable to load:",
-
-              file.path
-
-            );
-
-            continue;
+            failedFiles.push(file.path);
 
           }
 
-          const markdown = await fileResponse.text();
+        }
 
-          // Create document section
+        if (loadedCount === 0) {
 
-          const section = document.createElement("section");
+          displayError(
 
-          section.className = "file";
+            "The Markdown files were found, but none could be loaded. Check the file paths and repository permissions."
 
-          // File heading
+          );
 
-          const heading = document.createElement("h2");
-
-          heading.textContent = file.path
-
-            .substring(prefix.length)
-
-            .replace(/\.md$/i, "")
-
-            .replace(/[-_]/g, " ");
-
-          // Markdown content
-
-          const content = document.createElement("div");
-
-          const html = marked.parse(markdown);
-
-          content.innerHTML = DOMPurify.sanitize(html);
-
-          // Add content to page
-
-          section.appendChild(heading);
-
-          section.appendChild(content);
-
-          container.appendChild(section);
-
-          loaded++;
+          return;
 
         }
 
-        // =====================================
+        if (failedFiles.length > 0) {
 
-        // UPDATE STATUS
+          setStatus(
 
-        // =====================================
+            `${loadedCount} document(s) loaded. ${failedFiles.length} file(s) could not be loaded: ${failedFiles.join(", ")}`,
 
-        if (loaded === 0) {
+            "error"
 
-          status.textContent =
-
-            "Unable to load Markdown documents.";
+          );
 
         } else {
 
-          status.textContent =
+          setStatus(
 
-            `${loaded} document(s) found.`;
+            `${loadedCount} Markdown document(s) loaded successfully.`,
+
+            "success"
+
+          );
 
         }
 
       } catch (error) {
 
-        console.error("Loading error:", error);
+        console.error("Document loading error:", error);
 
-        status.textContent =
-
-          "Unable to load documents: " + error.message;
-
-        status.classList.add("error");
+        displayError(error.message || "An unexpected error occurred.");
 
       }
 
     }
 
-    // =====================================
-// START AFTER LIBRARIES LOAD
-// =====================================
-
-window.addEventListener("DOMContentLoaded", () => {
-  loadDocuments();
-});
+    loadDocuments();
 
   </script>
 
 </body>
 
 </html>
-        );
